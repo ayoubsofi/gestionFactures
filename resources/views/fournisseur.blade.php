@@ -1,9 +1,8 @@
 @extends('layouts.master')
 
+@section('title', 'Gestion fournisseur(s)')
+
 @section('content')
-  <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-  </head>
 <div class="container py-4">
     <h2 class="text-center text-danger mb-4">Gestion fournisseur(s)</h2>
 
@@ -26,24 +25,14 @@
         </div>
     </form>
 
-    <div class="table-responsive">
-        <table class="table table-bordered table-striped text-center">
-            <thead class="table-primary">
-                <tr>
-                    <th>Fournisseur</th>
-                    <th>ICE</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach($fournisseurs as $supplier)
-                <tr>
-                    <td>{{ $supplier->nom }}</td>
-                    <td>{{ $supplier->ice }}</td>
-                </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
+    <x-data-table :headers="['Fournisseur', 'ICE']" headerClass="table-primary">
+        @foreach($fournisseurs as $supplier)
+        <tr>
+            <td>{{ $supplier->nom }}</td>
+            <td>{{ $supplier->ice }}</td>
+        </tr>
+        @endforeach
+    </x-data-table>
 
     <div class="mt-3 text-center">
         <a href="#" class="btn btn-danger">&lt;&lt;&lt;</a>
