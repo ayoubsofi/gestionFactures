@@ -55,26 +55,40 @@
         </thead>
         <tbody>
             <!-- Example row -->
-            <tr>
-                @foreach($factures as $facture)
-                    <td>{{$facture->date_reception_facture}}</td>
-                    <td>{{$facture->date_facture}}</td>
-                    <td>{{$facture->fournisseur->nom}}</td>
-                    <td>{{$facture->numero_facture}}</td>
-                    <td>{{$facture->montant_ht}}</td>
-                    <td>{{$facture->montant_ttc}}</td>
-                    <td>{{$facture->entite}}</td>
-                    <td>{{$facture->delai}}</td>
-                    <td> 
-                        <a href="#" 
-                            data-bs-toggle="modal" 
-                            data-bs-target="" 
-                            onclick="openPDF('{{ asset('storage/' . $facture->scan_facture) }}')">
-                            {{ $facture->scan_facture }}
-                        </a>
+            @forelse($factures as $facture)
+                <tr>
+                    <td>{{ $facture->date_reception_facture }}</td>
+                    <td>{{ $facture->date_facture }}</td>
+                    <td>{{ $facture->fournisseur?->nom ?? '—' }}</td>
+                    <td>{{ $facture->numero_facture }}</td>
+                    <td>{{ $facture->montant_ht }}</td>
+                    <td>{{ $facture->montant_ttc }}</td>
+                    <td>{{ $facture->entite }}</td>
+                    <td>
+                        @if($facture->date_reception_facture)
+                            {{ \Carbon\Carbon::parse($facture->date_reception_facture)->diffInDays(now()) }} j
+                        @else
+                            —
+                        @endif
                     </td>
-                @endforeach
-            </tr>
+                    <td>
+                        @if($facture->scan_facture)
+                            <a href="#"
+                                data-bs-toggle="modal"
+                                data-bs-target=""
+                                onclick="openPDF('{{ asset('storage/' . $facture->scan_facture) }}')">
+                                {{ $facture->scan_facture }}
+                            </a>
+                        @else
+                            —
+                        @endif
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="9" class="text-center text-muted">Aucune facture trouvée.</td>
+                </tr>
+            @endforelse
             <!-- You can duplicate or generate rows dynamically with a backend -->
         </tbody>
         </table>

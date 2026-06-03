@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Fournisseur;
+use Illuminate\Database\Eloquent\Model;
 
 class Facture extends Model
 {
     use HasFactory;
+
     protected $table = 'factures';
+
     protected $fillable = [
         'date_reception_facture',
         'date_facture',
@@ -31,5 +32,5 @@ class Facture extends Model
     public function fournisseur()
     {
         return $this->belongsTo(Fournisseur::class);
-    }    
+    }
 }

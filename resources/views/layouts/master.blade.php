@@ -68,6 +68,16 @@
     </div>
 
     <main>
+        @if(session('success'))
+            <div style="background:#d4edda;color:#155724;padding:12px 20px;margin:60px 20px 0;border:1px solid #c3e6cb;border-radius:5px;">
+                {{ session('success') }}
+            </div>
+        @endif
+        @if(session('error'))
+            <div style="background:#f8d7da;color:#721c24;padding:12px 20px;margin:60px 20px 0;border:1px solid #f5c6cb;border-radius:5px;">
+                {{ session('error') }}
+            </div>
+        @endif
         @yield('content')
     </main>
 
