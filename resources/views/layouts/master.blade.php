@@ -2,13 +2,16 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Gestion des Factures')</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}"> {{-- Optional CSS --}}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
+            background-color: #f8f9fa;
         }
         .nav-bar {
             background-color: #f8f8f8;
@@ -18,8 +21,7 @@
             border-bottom: 2px solid #ccc;
             z-index: 1000;
             width: 100%;
-            /* margin-left: 10px; */
-            position:fixed;
+            position: fixed;
         }
         .nav-bar a {
             font-weight: bold;
@@ -35,7 +37,6 @@
         .nav-bar a:nth-child(7) { color: goldenrod; }
         .nav-bar a:nth-child(8) { color: darkslategray; }
         .nav-bar a:nth-child(9) { color: darkred; }
-
         .footer {
             position: fixed;
             bottom: 0;
@@ -46,12 +47,22 @@
             background: #f1f1f1;
             text-align: center;
             font-size: 14px;
-}
-
+        }
         main {
             padding: 20px;
         }
+        .container-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .table th, .table td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
     </style>
+    @stack('styles')
 </head>
 <body>
 
@@ -75,5 +86,7 @@
         &copy; {{ date('Y') }} - Application de gestion des factures
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>
