@@ -6,12 +6,23 @@
 <div class="container mt-5">
     <h2 align="center">Enregistrement d'une Facture</h2>
 
+    @if($errors->any())
+        <div class="alert alert-danger">
+            <strong>Erreur(s) de validation :</strong>
+            <ul class="mb-0 mt-1">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="{{ route('factures.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="mb-3">
             <label for="date_reception_facture" class="form-label">Date réception facture</label>
-            <input type="date" name="date_reception_facture" class="form-control" value="{{ old('date_reception_facture', \Carbon\Carbon::now()->format('Y-m-d')) }}">
-
+            <input type="date" name="date_reception_facture" class="form-control @error('date_reception_facture') is-invalid @enderror" value="{{ old('date_reception_facture', \Carbon\Carbon::now()->format('Y-m-d')) }}">
+            @error('date_reception_facture') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="mb-3">
             <label for="date_facture" class="form-label">Date facture</label>
@@ -19,7 +30,8 @@
         </div>
         <div class="mb-3">
             <label for="numero_facture" class="form-label">Numéro facture</label>
-            <input type="text" name="numero_facture" class="form-control" value="{{ old('numero_facture') }}">
+            <input type="text" name="numero_facture" class="form-control @error('numero_facture') is-invalid @enderror" value="{{ old('numero_facture') }}">
+            @error('numero_facture') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
         <div class="mb-3">
             <label for="numero_autorisation_dfccb" class="form-label">N° autorisation DFCCB</label>
@@ -32,26 +44,30 @@
 
         <div class="mb-3">
             <label for="fournisseur_id" class="form-label">Fournisseur</label>
-            <select name="fournisseur_id" class="form-control">
+            <select name="fournisseur_id" class="form-control @error('fournisseur_id') is-invalid @enderror">
                 <option value="">Choisir un fournisseur</option>
                 @foreach($fournisseurs as $fournisseur)
                     <option value="{{ $fournisseur->id }}">{{ $fournisseur->nom }}</option>
                 @endforeach
             </select>
+            @error('fournisseur_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
         </div>
 
         <div class="mb-3 row">
             <div class="col">
                 <label for="montant_ht" class="form-label">Montant HT</label>
-                <input type="number" step="0.01" name="montant_ht" class="form-control" value="{{ old('montant_ht') }}">
+                <input type="number" step="0.01" name="montant_ht" class="form-control @error('montant_ht') is-invalid @enderror" value="{{ old('montant_ht') }}">
+                @error('montant_ht') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="col">
                 <label for="taux_tva" class="form-label">TVA (%)</label>
-                <input type="number" step="0.01" name="taux_tva" class="form-control" value="{{ old('taux_tva', 20) }}">
+                <input type="number" step="0.01" name="taux_tva" class="form-control @error('taux_tva') is-invalid @enderror" value="{{ old('taux_tva', 20) }}">
+                @error('taux_tva') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
             <div class="col">
                 <label for="montant_ttc" class="form-label">Montant TTC</label>
-                <input type="number" step="0.01" name="montant_ttc" class="form-control" value="{{ old('montant_ttc') }}">
+                <input type="number" step="0.01" name="montant_ttc" class="form-control @error('montant_ttc') is-invalid @enderror" value="{{ old('montant_ttc') }}">
+                @error('montant_ttc') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
         </div>
 

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('object');
             $table->string('tutilier')->nullable();
             $table->integer('payment_delay')->nullable();
-            $table->timestamps(); 
+            $table->timestamps();
         });
     }
 

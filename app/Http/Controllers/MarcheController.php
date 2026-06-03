@@ -11,7 +11,7 @@ class MarcheController extends Controller
      */
     public function index()
     {
-        //
+        abort(501, 'La liste des marchés n\'est pas encore implémentée.');
     }
 
     /**
@@ -19,7 +19,7 @@ class MarcheController extends Controller
      */
     public function create()
     {
-        //
+        abort(501, 'La création de marché n\'est pas encore implémentée.');
     }
 
     /**
@@ -27,7 +27,7 @@ class MarcheController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        abort(501, 'La création de marché n\'est pas encore implémentée.');
     }
 
     /**
@@ -35,7 +35,7 @@ class MarcheController extends Controller
      */
     public function show(string $id)
     {
-        //
+        abort(501, 'L\'affichage du marché n\'est pas encore implémenté.');
     }
 
     /**
@@ -43,7 +43,7 @@ class MarcheController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        abort(501, 'La modification de marché n\'est pas encore implémentée.');
     }
 
     /**
@@ -51,7 +51,7 @@ class MarcheController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        abort(501, 'La modification de marché n\'est pas encore implémentée.');
     }
 
     /**
@@ -59,6 +59,6 @@ class MarcheController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        abort(501, 'La suppression de marché n\'est pas encore implémentée.');
     }
 }

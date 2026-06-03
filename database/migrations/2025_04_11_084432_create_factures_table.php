@@ -8,7 +8,7 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     */ 
+     */
     public function up()
     {
         Schema::create('factures', function (Blueprint $table) {
@@ -30,11 +30,10 @@ return new class extends Migration
             $table->string('entite')->nullable(); // ex : DE
             // // Relation avec fournisseurs (clé étrangère)
             $table->foreign('fournisseur_id')->references('id')->on('fournisseurs')->onDelete('set null');
-             $table->timestamps();
-            
+            $table->timestamps();
+
         });
     }
-     
 
     /**
      * Reverse the migrations.
