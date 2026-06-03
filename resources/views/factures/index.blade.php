@@ -27,10 +27,18 @@
         }
     </style>
         <script>
-            function openPDF(pdfUrl) {
-              document.getElementById('pdfViewer').src = pdfUrl;
-            }
-          </script>
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('[data-pdf-url]').forEach(function (el) {
+                    el.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        var viewer = document.getElementById('pdfViewer');
+                        if (viewer) {
+                            viewer.src = this.getAttribute('data-pdf-url');
+                        }
+                    });
+                });
+            });
+        </script>
           
     </head>
     <body>
@@ -69,7 +77,7 @@
                         <a href="#" 
                             data-bs-toggle="modal" 
                             data-bs-target="" 
-                            onclick="openPDF('{{ asset('storage/' . $facture->scan_facture) }}')">
+                            data-pdf-url="{{ asset('storage/' . $facture->scan_facture) }}">
                             {{ $facture->scan_facture }}
                         </a>
                     </td>
